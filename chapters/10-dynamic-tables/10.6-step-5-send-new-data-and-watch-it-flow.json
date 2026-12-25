@@ -1,0 +1,1 @@
+{"order_id": 2005, "placed_at": "2026-11-18T12:00:00Z", "customer": {"id": "C002", "address": {"city": "Delhi"}}, "items": [{"sku": "MUG-01", "qty": 2, "price": 399.00}], "channel": "web"}

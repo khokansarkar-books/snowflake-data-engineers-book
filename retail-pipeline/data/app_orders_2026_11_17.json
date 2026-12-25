@@ -1,0 +1,2 @@
+{"order_id": 2004, "placed_at": "2026-11-17T08:30:00Z", "customer": {"id": "C001", "address": {"city": "Bengaluru"}}, "items": [{"sku": "TEA-500", "qty": 1, "price": 250.00}], "channel": "app"}
+{"order_id": 2002, "placed_at": "2026-11-16T10:02:00Z", "customer": {"id": "C005", "address": {"city": "Pune"}}, "items": [{"sku": "COF-250", "qty": 4, "price": 180.00}], "channel": "app"}

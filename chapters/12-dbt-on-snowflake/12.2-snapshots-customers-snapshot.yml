@@ -1,0 +1,8 @@
+# snapshots/customers_snapshot.yml
+snapshots:
+  - name: customers_snapshot
+    relation: source('silver', 'customers')
+    config:
+      unique_key: customer_id
+      strategy: check
+      check_cols: ['city', 'segment']

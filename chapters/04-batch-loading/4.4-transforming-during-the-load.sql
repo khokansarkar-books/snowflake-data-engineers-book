@@ -1,0 +1,7 @@
+COPY INTO RETAIL_DB.BRONZE.ORDERS_RAW (order_id, customer_id, order_ts, amount, source_file, loaded_at)
+FROM (
+  SELECT $1, $2, TO_TIMESTAMP($3), $4::NUMBER(12,2),
+         METADATA$FILENAME, CURRENT_TIMESTAMP()
+  FROM @RETAIL_DB.BRONZE.RAW_STAGE/orders/
+)
+FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.CSV_FF');

@@ -1,0 +1,11 @@
+# dbt_project.yml
+name: retail_dbt
+version: '1.0'
+profile: retail_dbt
+model-paths: ['models']
+models:
+  retail_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

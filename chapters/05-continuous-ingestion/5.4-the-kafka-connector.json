@@ -1,0 +1,18 @@
+{
+  "name": "retail-orders-sink",
+  "config": {
+    "connector.class": "com.snowflake.kafka.connector.SnowflakeSinkConnector",
+    "topics": "retail.orders",
+    "snowflake.topic2table.map": "retail.orders:ORDERS_STREAM",
+    "snowflake.url.name": "<orgname>-<accountname>.snowflakecomputing.com",
+    "snowflake.user.name": "KAFKA_SVC",
+    "snowflake.private.key": "<private key>",
+    "snowflake.role.name": "RETAIL_INGEST",
+    "snowflake.database.name": "RETAIL_DB",
+    "snowflake.schema.name": "BRONZE",
+    "snowflake.ingestion.method": "SNOWPIPE_STREAMING",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false"
+  }
+}

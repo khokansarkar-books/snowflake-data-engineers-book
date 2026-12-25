@@ -1,0 +1,7 @@
+retail-platform/
+  setup/            01_roles.sql  02_warehouses.sql  03_databases.sql
+  ingestion/        stages.sql  pipes.sql  file_formats.sql
+  governance/       tags.sql  masking_policies.sql  row_access_policies.sql
+  pipelines/        dynamic_tables.sql  tasks.sql
+  retail_dbt/       dbt_project.yml  models/  tests/
+  .github/workflows/ ci.yml  deploy.yml

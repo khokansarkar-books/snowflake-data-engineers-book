@@ -1,0 +1,9 @@
+# models/staging/sources.yml
+sources:
+  - name: silver
+    database: RETAIL_DB
+    schema: SILVER
+    tables:
+      - name: orders
+      - name: order_lines
+      - name: customers

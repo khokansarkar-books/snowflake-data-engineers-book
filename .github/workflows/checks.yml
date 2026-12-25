@@ -1,0 +1,38 @@
+# Offline checks for the companion code. No Snowflake account or secrets are needed.
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+
+  dbt-parse:
+    runs-on: ubuntu-latest
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install dbt-core dbt-snowflake
+      - name: Parse the retail dbt project
+        working-directory: retail-pipeline/retail_dbt
+        run: |
+          # parse needs a complete profile but never connects; use placeholder values
+          sed -i "s/account: ''.*/account: 'placeholder'/; s/user: ''.*/user: 'placeholder'/" profiles.yml
+          dbt parse --profiles-dir .
+          dbt ls --profiles-dir . --resource-type model

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# dbt
+retail-pipeline/retail_dbt/target/
+retail-pipeline/retail_dbt/dbt_packages/
+retail-pipeline/retail_dbt/logs/
+# local secrets: never commit keys or connection files
+*.p8
+*.pem
+.env
+connections.toml
+config.toml

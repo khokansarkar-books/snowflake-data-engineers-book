@@ -1,0 +1,1 @@
+SELECT SYSTEM$CLUSTERING_INFORMATION('orders', '(o_orderdate)');

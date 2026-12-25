@@ -1,0 +1,12 @@
+# profiles.yml  (credentials come from your Snowflake session)
+retail_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: RETAIL_ENGINEER
+      warehouse: TRANSFORM_WH
+      database: RETAIL_DB
+      schema: DBT_MARTS
+      account: ''   # not used inside Snowflake
+      user: ''      # not used inside Snowflake

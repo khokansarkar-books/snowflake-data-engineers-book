@@ -1,0 +1,6 @@
+# Offline checks: pip install -r requirements-dev.txt && pytest
+pytest
+duckdb
+sqlglot
+pyyaml
+snowflake-snowpark-python

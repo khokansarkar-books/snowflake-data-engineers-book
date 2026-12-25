@@ -1,0 +1,44 @@
+# Lab 19.4 Step 2: the pull request workflow, as printed in the book.
+#
+# This file does not run in the companion repo. To use it, make retail-pipeline/ the root
+# of your own repository and copy this file to .github/workflows/ci.yml, so that the paths
+# pipelines/*.sql and ./retail_dbt below resolve. Add the SNOWFLAKE_ACCOUNT and
+# SNOWFLAKE_PRIVATE_KEY repository secrets first (labs/19_cicd_and_quality.sql, Step 1).
+#
+# .github/workflows/ci.yml
+name: ci
+on: pull_request
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: SVC_CICD
+      SNOWFLAKE_AUTHENTICATOR: SNOWFLAKE_JWT
+      SNOWFLAKE_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+      SNOWFLAKE_ROLE: SVC_CICD_ROLE
+      SNOWFLAKE_WAREHOUSE: TRANSFORM_WH
+      CI_DB: CI_RETAIL_${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install snowflake-cli
+
+      - name: Clone production for testing
+        run: snow sql -x -q "CREATE DATABASE $CI_DB CLONE RETAIL_DB"
+
+      - name: Apply changed pipeline scripts to the clone
+        run: |
+          for f in pipelines/*.sql; do
+            sed "s/RETAIL_DB\./$CI_DB./g" "$f" > /tmp/ci.sql
+            snow sql -x -f /tmp/ci.sql
+          done
+
+      - name: Build and test dbt against the clone
+        run: |
+          snow dbt deploy retail_dbt_ci --source ./retail_dbt -x --database $CI_DB --schema GOLD
+          snow dbt execute retail_dbt_ci build -x --database $CI_DB --schema GOLD
+
+      - name: Drop the clone
+        if: always()
+        run: snow sql -x -q "DROP DATABASE IF EXISTS $CI_DB"

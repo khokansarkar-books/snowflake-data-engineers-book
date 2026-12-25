@@ -1,0 +1,11 @@
+-- Query the past
+SELECT * FROM RETAIL_DB.GOLD.FACT_SALES AT (TIMESTAMP => '2026-11-16 09:00'::TIMESTAMP_LTZ);
+SELECT * FROM RETAIL_DB.GOLD.FACT_SALES AT (OFFSET => -3600);                 -- one hour ago
+SELECT * FROM RETAIL_DB.GOLD.FACT_SALES BEFORE (STATEMENT => '<query_id>');   -- just before a bad query
+
+-- Restore by cloning the past state
+CREATE TABLE RETAIL_DB.GOLD.FACT_SALES_RESTORED
+  CLONE RETAIL_DB.GOLD.FACT_SALES BEFORE (STATEMENT => '<query_id>');
+
+-- Bring back a dropped object
+UNDROP TABLE RETAIL_DB.GOLD.FACT_SALES;

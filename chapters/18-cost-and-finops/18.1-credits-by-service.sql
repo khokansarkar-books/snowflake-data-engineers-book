@@ -1,0 +1,5 @@
+SELECT service_type, ROUND(SUM(credits_billed), 1) AS credits
+FROM SNOWFLAKE.ACCOUNT_USAGE.METERING_DAILY_HISTORY
+WHERE usage_date >= DATEADD(DAY, -30, CURRENT_DATE())
+GROUP BY service_type
+ORDER BY credits DESC;

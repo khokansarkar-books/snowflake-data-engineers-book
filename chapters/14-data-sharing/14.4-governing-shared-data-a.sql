@@ -1,0 +1,6 @@
+CREATE OR REPLACE SECURE VIEW RETAIL_DB.SHARED.PARTNER_SALES AS
+SELECT s.sale_date, s.city, s.sku, s.units, s.revenue
+FROM RETAIL_DB.GOLD.SALES_BY_SKU s
+JOIN RETAIL_DB.SHARED.PARTNER_SKUS p
+  ON s.sku = p.sku
+ AND p.consumer_account = CURRENT_ACCOUNT();

@@ -1,0 +1,4 @@
+{"order_id": 2001, "placed_at": "2026-11-16T09:15:00Z", "customer": {"id": "C001", "address": {"city": "Mumbai"}}, "items": [{"sku": "TEA-500", "qty": 2, "price": 250.00}, {"sku": "MUG-01", "qty": 1, "price": 399.00}], "channel": "app"}
+{"order_id": 2002, "placed_at": "2026-11-16T10:02:00Z", "customer": {"id": "C005", "address": {"city": "Pune"}}, "items": [{"sku": "COF-250", "qty": 3, "price": 180.00}], "channel": "app"}
+{"order_id": 2002, "placed_at": "2026-11-16T10:02:00Z", "customer": {"id": "C005", "address": {"city": "Pune"}}, "items": [{"sku": "COF-250", "qty": 3, "price": 180.00}], "channel": "app"}
+{"order_id": 2003, "placed_at": "2026-11-16T11:40:00Z", "customer": {"id": "C002", "address": {"city": "Delhi"}}, "items": [], "channel": "web", "coupon": "DIWALI10"}

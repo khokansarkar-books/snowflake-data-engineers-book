@@ -1,0 +1,4 @@
+SELECT file_name, status, row_count, first_error_message, last_load_time
+FROM TABLE(RETAIL_DB.INFORMATION_SCHEMA.COPY_HISTORY(
+  TABLE_NAME => 'BRONZE.ORDERS_RAW',
+  START_TIME => DATEADD(HOUR, -24, CURRENT_TIMESTAMP())));

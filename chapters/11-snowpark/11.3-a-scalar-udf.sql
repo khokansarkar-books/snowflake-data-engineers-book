@@ -1,0 +1,1 @@
+SELECT RETAIL_DB.SILVER.NORMALIZE_CITY('Bangalore, KA');   -- Bengaluru

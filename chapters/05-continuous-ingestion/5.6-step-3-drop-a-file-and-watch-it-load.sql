@@ -1,0 +1,6 @@
+SELECT SYSTEM$PIPE_STATUS('RETAIL_DB.BRONZE.ORDERS_PIPE');
+
+SELECT source_file, COUNT(*) AS row_count, MAX(loaded_at) AS loaded_at
+FROM RETAIL_DB.BRONZE.ORDERS_RAW
+GROUP BY source_file
+ORDER BY loaded_at DESC;

@@ -1,0 +1,4 @@
+CREATE DATABASE IF NOT EXISTS RETAIL_DB;
+CREATE TRANSIENT SCHEMA IF NOT EXISTS RETAIL_DB.BRONZE;  -- raw data we can reload
+CREATE SCHEMA IF NOT EXISTS RETAIL_DB.SILVER;            -- cleaned, conformed data
+CREATE SCHEMA IF NOT EXISTS RETAIL_DB.GOLD;              -- business-ready models

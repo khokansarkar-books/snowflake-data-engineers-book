@@ -1,0 +1,19 @@
+# models/marts/marts.yml  (section 12.4, without the dbt_utils tests)
+# To add the dbt_utils tests from the book, add packages.yml and see the comment below.
+models:
+  - name: fct_sales
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+      - name: sales_amount
+        data_tests:
+          - not_null
+          # - dbt_utils.accepted_range:
+          #     min_value: 0
+    # data_tests:
+    #   - dbt_utils.unique_combination_of_columns:
+    #       combination_of_columns: [order_id, line_number]
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]

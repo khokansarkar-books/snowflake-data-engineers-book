@@ -1,0 +1,37 @@
+# Lab 19.4 Step 3: the deploy workflow.
+#
+# The book describes this workflow in words: triggered by a push to main, with the same
+# environment as ci.yml, running the pipeline scripts and `snow dbt deploy retail_dbt`
+# against RETAIL_DB itself, and protected by a GitHub environment that needs an approval.
+# This is one way to write it. Copy it to .github/workflows/deploy.yml in your own repo,
+# and create a GitHub environment named "production" with a required reviewer.
+name: deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production          # waits for an approval before it runs
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: SVC_CICD
+      SNOWFLAKE_AUTHENTICATOR: SNOWFLAKE_JWT
+      SNOWFLAKE_PRIVATE_KEY_RAW: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+      SNOWFLAKE_ROLE: SVC_CICD_ROLE
+      SNOWFLAKE_WAREHOUSE: TRANSFORM_WH
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install snowflake-cli
+
+      - name: Apply pipeline scripts to production
+        run: |
+          for f in pipelines/*.sql; do
+            snow sql -x -f "$f"
+          done
+
+      - name: Deploy and run dbt in production
+        run: |
+          snow dbt deploy retail_dbt --source ./retail_dbt -x --database RETAIL_DB --schema GOLD
+          snow dbt execute retail_dbt build -x --database RETAIL_DB --schema GOLD
