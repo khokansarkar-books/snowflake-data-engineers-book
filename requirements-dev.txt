@@ -3,4 +3,4 @@ pytest
 duckdb
 sqlglot
 pyyaml
-snowflake-snowpark-python
+snowflake-snowpark-python[localtest]   # local testing needs pandas and numpy
