@@ -10,7 +10,7 @@ retail_dbt:
       schema: DBT_MARTS
       account: ''   # not used inside Snowflake
       user: ''      # not used inside Snowflake
-    # Added in the companion code (ERRATA #3): section 12.3 runs `build --target prod`
+    # used by the nightly task in 12.3 (`build --target prod`)
     prod:
       type: snowflake
       role: RETAIL_ENGINEER

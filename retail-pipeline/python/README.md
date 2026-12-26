@@ -14,5 +14,5 @@ python customer_features.py
 Run Step 1 of [`labs/11_snowpark_features.sql`](../labs/11_snowpark_features.sql) first (it creates the
 code stage), and Steps 4 and 5 afterwards (call and schedule the procedure).
 
-The latest-city logic differs slightly from the printed listing; see ERRATA #4.
+The latest-city logic uses `ROW_NUMBER()`, the exercise the book suggests at the end of Step 3.
 `tests/test_customer_features.py` runs this logic in Snowpark local testing mode, without an account.
