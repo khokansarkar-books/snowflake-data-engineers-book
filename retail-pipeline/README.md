@@ -73,7 +73,7 @@ These are the numbers the book shows. The tests in [`tests/`](../tests) check th
 | Lab 9.5 | Orders in `SILVER.ORDERS` / quantity on order 2002 | 2001 to 2004 / 4 |
 | Lab 10.6 | Rows in `GOLD.DAILY_SALES_DT` | 4 days and cities, revenue 899, 720, 250 and 798 |
 
-## Lines that differ from the printed book
+## Corrections
 
-A few lines are marked `-- COMPANION FIX (ERRATA #n)`. They correct small problems found while
-building this repository. Each one is explained in [ERRATA.md](../ERRATA.md).
+The labs include three small corrections found while building this repository. They are in the book
+files revised on 26 December 2026. [ERRATA.md](../ERRATA.md) explains each one for readers with older copies.

@@ -31,8 +31,7 @@ DELETE FROM RETAIL_DB.SILVER.CUSTOMERS WHERE customer_id = 'C001' AND city = 'Mu
 EXECUTE DBT PROJECT RETAIL_DB.GOLD.RETAIL_DBT ARGS = 'build';
 
 -- Nightly schedule (section 12.3). It builds the prod target.
--- COMPANION FIX (ERRATA #3): the profile printed in 12.5 has only a dev target; retail_dbt/profiles.yml
--- in this repo adds prod, which writes to RETAIL_DB.DBT_PROD.
+-- The prod target in profiles.yml writes to RETAIL_DB.DBT_PROD.
 CREATE SCHEMA IF NOT EXISTS RETAIL_DB.DBT_PROD;
 
 CREATE OR REPLACE TASK RETAIL_DB.GOLD.RETAIL_DBT_NIGHTLY

@@ -10,3 +10,11 @@ retail_dbt:
       schema: DBT_MARTS
       account: ''   # not used inside Snowflake
       user: ''      # not used inside Snowflake
+    prod:                # used by the nightly task in 12.3
+      type: snowflake
+      role: RETAIL_ENGINEER
+      warehouse: TRANSFORM_WH
+      database: RETAIL_DB
+      schema: DBT_PROD
+      account: ''
+      user: ''

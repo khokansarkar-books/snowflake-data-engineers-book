@@ -59,9 +59,8 @@ def build_customer_features(session: Session) -> str:
                            datediff("day", col("LAST_ORDER_DATE"), current_date()))
     )
 
-    # COMPANION FIX (ERRATA #4): the book sorts and then calls drop_duplicates("CUSTOMER_ID").
-    # drop_duplicates does not promise to keep the first row after a sort, so the city could
-    # come from any order. A window with ROW_NUMBER keeps the latest order for certain.
+    # Exercise solution (section 11.6): drop_duplicates keeps an arbitrary row per customer,
+    # so rank each customer's orders with ROW_NUMBER and keep the latest one.
     latest = Window.partition_by("CUSTOMER_ID").order_by(col("PLACED_AT").desc())
     latest_city = (orders.select("CUSTOMER_ID",
                                  call_function("RETAIL_DB.SILVER.NORMALIZE_CITY", col("CITY")).alias("CITY"),
