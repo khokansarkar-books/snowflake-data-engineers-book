@@ -69,6 +69,12 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
+## Enjoying the book?
+
+If this book or its code helped you, please consider leaving a short, honest review on Amazon. Reviews help other engineers find the book and help keep the series up to date.
+
+**[Write a review on Amazon](https://www.amazon.com/review/create-review?asin=B0HSCW2N4N)** · ⭐ Star this repository on GitHub
+
 ## The Snowflake Data and AI Engineering series
 
 1. **Snowflake for Data Engineers** (this book)
