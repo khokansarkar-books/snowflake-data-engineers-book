@@ -75,6 +75,10 @@ If this book or its code helped you, please consider leaving a short, honest rev
 
 **[Write a review on Amazon](https://www.amazon.com/review/create-review?asin=B0HSCW2N4N)** · ⭐ Star this repository on GitHub
 
+## On the website
+
+- [Posts from this book](https://khokansarkar-books.github.io/books/snowflake-data-engineers/#posts): short, practical fixes for real problems
+
 ## The Snowflake Data and AI Engineering series
 
 1. **Snowflake for Data Engineers** (this book)
